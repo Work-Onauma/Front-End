@@ -1,0 +1,39 @@
+/* frontend/src/pages/PositionListPage.css */
+
+/* ---------- ปรับหน้าตา Modal เฉพาะตัวด้วยคลาส .custom-modal ---------- */
+.custom-modal .modal-content {
+    max-width: 500px;            /* จำกัดความกว้างสูงสุดของเนื้อหาในโมดัล */
+    margin: auto;                /* จัดกึ่งกลางในแนวนอน */
+    border-radius: 25px;         /* มุมโค้งมน 25px ตามดีไซน์ */
+    border: none;                /* เอาเส้นขอบเริ่มต้นของ Bootstrap ออก */
+    background-color: #ffffff;   /* พื้นหลังขาว ชัด สะอาดตา */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); /* ใส่เงาให้ลอยขึ้นเล็กน้อย */
+    font-family: "Noto Sans Thai", sans-serif;  /* ใช้ฟอนต์ไทยให้สม่ำเสมอ */
+    color: #333;                 /* สีตัวอักษรหลักภายในโมดัล */
+    /* ถ้าตัวเนื้อหาข้างในแน่นไป สามารถใส่ padding รวมให้ทั้งโมดัลได้ */
+    /* padding: 1.5rem; */
+}
+
+/*
+ * หมายเหตุ:
+ * ส่วนหัว/ตัวเนื้อหา/ท้ายของโมดัล (Modal.Header / Modal.Body / Modal.Footer)
+ * จะอาศัยสไตล์จาก Bootstrap + global CSS (เช่น index.css) ที่ตั้งไว้แล้ว
+ * ตัวอย่างแนวคิด:
+ *  .modal-header { font-weight: 600; font-size: 1.2rem; }
+ *  .modal-body   { font-size: 1rem; }
+ *  .modal-footer .btn { font-family: "Noto Sans Thai", sans-serif; }
+ *
+ * ถ้าต้องการเปลี่ยนสี Header/Footer ของโมดัลนี้เป็นพิเศษ
+ * แนะนำเพิ่มคลาสลงไปที่ JSX เช่น:
+ *   <Modal.Header className="bg-gradient-primary-custom text-white">
+ * เพื่อให้หัวโมดัลมีพื้นหลังไล่เฉด + ตัวหนังสือสีขาว
+ */
+
+/* ---------- ทำให้ใช้งานดีบนจอมือถือ (Responsive) ---------- */
+@media (max-width: 768px) {
+    .custom-modal .modal-content {
+        width: 95%;          /* ให้กว้างขึ้นหน่อยบนจอเล็ก เพื่อกินพื้นที่หน้าจอ */
+        margin: 20px auto;   /* เผื่อระยะขอบด้านบน/ล่าง */
+        border-radius: 15px; /* ลดความโค้งมนลงหน่อยบนมือถือให้ดูพอดี */
+    }
+}

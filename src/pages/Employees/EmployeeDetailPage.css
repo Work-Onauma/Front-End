@@ -1,0 +1,88 @@
+/* frontend/src/pages/EmployeeDetailPage.css */
+
+/* 🧱 การ์ดรายละเอียดพนักงานหลัก */
+.detail-card {
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1); /* เงาให้นุ่ม ลอยจากพื้น */
+    border: none;                               /* ตัดเส้นขอบเดิมออก */
+    border-radius: 0.75rem;                     /* มุมโค้งมน */
+    background-color: #fff;                     /* พื้นหลังขาว อ่านง่าย */
+    font-family: "Noto Sans Thai", sans-serif;  /* ฟอนต์ไทยอ่านชัด */
+    color: #333;                                /* สีตัวอักษรหลัก */
+}
+
+/* 🧾 บล็อกข้อมูลโปรไฟล์ด้านใน (แต่ละแถว) */
+.profile-details .row {
+    margin-bottom: 0.75rem; /* ระยะห่างระหว่างแถวข้อมูล */
+    font-size: 1rem;        /* ขนาดตัวอักษรข้อมูล */
+    color: #333;            /* สีข้อความข้อมูล */
+}
+
+/* 🏷️ สไตล์ label (ชื่อคอลัมน์/หัวข้อข้อมูล) */
+.profile-details .label {
+    font-weight: 500;   /* น้ำหนักกลาง ๆ เน้นพอประมาณ */
+    color: #6c757d;     /* เทาอ่อน ให้ต่างจากข้อมูลหลัก */
+    font-size: 0.95rem; /* เล็กกว่าข้อมูลจริงเล็กน้อย */
+}
+
+/* ========== Summary Card (แถบสรุปตัวเลข) ========== */
+
+/* 🎴 โครงตั้งต้นของ summary-card */
+.summary-card {
+    border: none;                                   /* ไม่ใช้เส้นขอบ */
+    border-radius: 0.75rem;                         /* มุมโค้งมน */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);     /* เงาอ่อน ๆ */
+    transition:                                     /* ทำให้ hover นุ่มนวล */
+        transform 0.2s ease-in-out,
+        box-shadow 0.2s ease-in-out;
+    color: #ffffff !important;                      /* ค่าเริ่ม: ตัวอักษรขาว (เหมาะกับพื้น gradient เข้ม) */
+}
+
+/* 🖱️ เอฟเฟกต์ตอนวางเมาส์บนการ์ด */
+.summary-card:hover {
+    transform: translateY(-5px);                    /* เด้งขึ้นเล็กน้อย */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);    /* เงาชัดขึ้น */
+}
+
+/* 🎨 พื้นหลังแบบไล่สี (แต่ละธีม) */
+.summary-card.card-green { 
+    background: linear-gradient(135deg, #28a745, #218838); /* เขียวสด → เขียวเข้ม */
+}
+.summary-card.card-yellow { 
+    background: linear-gradient(135deg, #ffc107, #e0a800); /* เหลืองสด → เหลืองเข้ม */
+    color: #333 !important; /* พื้นเหลืองสว่าง → ใช้ตัวอักษรเข้มจะอ่านง่ายกว่า */
+}
+.summary-card.card-red { 
+    background: linear-gradient(135deg, #dc3545, #c82333); /* แดงสด → แดงเข้ม */
+}
+
+/* 🏷️ หัวข้อเล็กบนการ์ด (เช่น “วันลาคงเหลือ”) */
+.summary-card .card-title { 
+    font-weight: 500;                          /* น้ำหนักกลาง ๆ */
+    font-size: 1.05rem;                        /* ขนาดกำลังดี */
+    color: rgba(255, 255, 255, 0.85);          /* ขาวโปร่งแสง (เหมาะกับพื้นเข้ม) */
+}
+/* กรณีการ์ดเหลือง ใช้สีดำโปร่งแสงให้คอนทราสต์ดี */
+.summary-card.card-yellow .card-title {
+    color: rgba(0, 0, 0, 0.75);
+}
+
+/* 🔢 ค่าตัวเลขหลัก (เช่น 12, 8.5 ฯลฯ) */
+.summary-card .card-value { 
+    font-size: 2.75rem; /* ใหญ่เพื่อเป็นจุดโฟกัส */
+    font-weight: 700;   /* หนักชัดเจน */
+    color: #ffffff;     /* ขาว (เข้ากับพื้นเข้ม) */
+}
+/* การ์ดเหลือง ใช้ตัวเลขสีเข้มเพื่อความชัด */
+.summary-card.card-yellow .card-value {
+    color: #333;
+}
+
+/* 📱 ปรับการแสดงผลบนหน้าจอเล็ก */
+@media (max-width: 768px) {
+    .profile-details .row {
+        font-size: 0.95rem; /* ลดตัวอักษรเล็กน้อยให้พอดีหน้าจอ */
+    }
+    .summary-card .card-value {
+        font-size: 2.2rem; /* ลดขนาดเลขเพื่อไม่ล้น */
+    }
+}

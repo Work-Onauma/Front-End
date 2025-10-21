@@ -1,0 +1,336 @@
+// frontend/src/pages/JobPostings/PublicJobPostingDetailPage.jsx
+
+import { useState, useEffect } from "react";
+import { useParams, Link } from "react-router-dom";
+import { publicApi } from "../../api/axios"; // 🔓 axios instance สำหรับ public endpoint (ไม่ต้องแนบ token)
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { Navbar, Nav } from "react-bootstrap";
+import { NavLink } from "react-router-dom";
+
+import {
+  faBuilding,
+  faDollarSign,
+  faLocationDot,
+  faCalendarDays,
+  faClock,
+  faClipboardList,       // 📋 ใช้แสดง bullet รายการ (คุณสมบัติ/สวัสดิการ)
+  faExclamationTriangle, // ⚠️ ใช้ใน Alert error
+  faArrowLeft,           // ⬅️ ปุ่มกลับ
+  faPaperPlane,          // 📨 ปุ่มยื่นสมัครงาน
+} from "@fortawesome/free-solid-svg-icons";
+
+import {
+  Card,
+  Button,
+  Alert,
+  Spinner,
+  Container,
+  Row,
+  Col,
+  ListGroup,
+} from "react-bootstrap";
+
+// ------------------------- Navbar (โหมดสาธารณะ) -------------------------
+const PublicNavbar = () => {
+  return (
+    <Navbar
+      expand="lg"
+      variant="dark"
+      className="ws-navbar sticky-top"
+      style={{ backgroundColor: "rgb(33, 37, 41)" }} // สีพื้นหลัง navbar
+    >
+      <Container>
+        {/* โลโก้/ชื่อเว็บ กดแล้วกลับหน้าแรก */}
+        <NavLink className="navbar-brand" to="/" aria-label="WorkSter Home">
+          WorkSter
+        </NavLink>
+
+        {/* ปุ่มสลับเมนูเมื่อหน้าจอแคบ */}
+        <Navbar.Toggle aria-controls="regNav" />
+        <Navbar.Collapse id="regNav">
+          <ul className="navbar-nav ms-auto align-items-lg-center">
+            <li className="nav-item me-lg-2">
+              {/* ปุ่มไปหน้าเข้าสู่ระบบ */}
+              <NavLink to="/login" className="btn btn-outline-light ws-btn">
+                เข้าสู่ระบบ
+              </NavLink>
+            </li>
+          </ul>
+        </Navbar.Collapse>
+      </Container>
+    </Navbar>
+  );
+};
+
+function PublicJobPostingDetailPage() {
+  // ------------------------- รับพารามิเตอร์จาก URL -------------------------
+  const { id } = useParams(); // 🆔 job_posting_id จาก path
+
+  // ------------------------- State หลัก -------------------------
+  const [jobPosting, setJobPosting] = useState(null); // เก็บรายละเอียดประกาศงาน
+  const [loading, setLoading] = useState(true);       // ⏳ ระหว่างโหลด
+  const [error, setError] = useState(null);           // ❌ ข้อความผิดพลาด
+
+  // ------------------------- โหลดประกาศงานตาม id -------------------------
+  useEffect(() => {
+    const fetchJobPosting = async () => {
+      try {
+        setLoading(true);
+        const response = await publicApi.get(`/job-postings/public/${id}`); // ดึงข้อมูลสาธารณะ
+        setJobPosting(response.data); // สมมติ backend คืน object รายละเอียดงาน
+      } catch (err) {
+        console.error("Failed to fetch job posting:", err);
+        setError(
+          err.response?.data?.message ||
+            "ไม่พบประกาศรับสมัครงานนี้ หรือประกาศไม่พร้อมใช้งาน"
+        );
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchJobPosting();
+  }, [id]);
+
+  // ------------------------- ฟังก์ชันช่วย: แปลงวันที่แบบไทย -------------------------
+  const formatDate = (dateString) => {
+    if (!dateString) return "-"; // กันค่าว่าง
+    const date = new Date(dateString);
+    return date.toLocaleDateString("th-TH", {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    });
+  };
+
+  // ------------------------- สถานะระหว่างโหลด/ผิดพลาด/ไม่มีข้อมูล -------------------------
+  if (loading)
+    return (
+      <div className="text-center mt-5 text-muted">
+        <Spinner animation="border" /> กำลังโหลดรายละเอียดประกาศงาน...
+      </div>
+    );
+
+  if (error)
+    return (
+      <Alert variant="danger" className="mt-5 text-center">
+        <FontAwesomeIcon icon={faExclamationTriangle} className="me-2" />
+        {error}
+      </Alert>
+    );
+
+  if (!jobPosting)
+    return (
+      <div
+        className="alert alert-warning mt-5 text-center"
+        style={{ fontSize: "0.95rem" }}
+      >
+        ไม่พบข้อมูลประกาศนี้
+      </div>
+    );
+
+  // ------------------------- แปลงฟิลด์ก่อนแสดงผล -------------------------
+  const isApplicationOpen = jobPosting.job_status === "active"; // 🟢 เปิดรับสมัคร?
+  // แปลงข้อความยาวให้เป็น array ตามบรรทัด (ตัดค่าว่าง)
+  const qualifications = jobPosting.qualifications_text
+    ? jobPosting.qualifications_text.split("\n").filter(Boolean)
+    : [];
+  const benefits = jobPosting.benefits_text
+    ? jobPosting.benefits_text.split("\n").filter(Boolean)
+    : [];
+
+  return (
+    <div
+      style={{
+        fontFamily: '"Noto Sans Thai", sans-serif',
+        background: "#f0f2f5",
+        minHeight: "100vh",
+        display: "flex",
+        flexDirection: "column",
+      }} 
+      // ❗หมายเหตุ: โค้ดเดิมมีตัวอักษร 'ห' เกินหลังปีกกา ปิด style (…}}ห)
+      // ควรลบตัวอักษรเกินออกเพื่อกัน syntax error ใน JSX
+    >
+      <PublicNavbar /> 
+
+      {/* คอนเทนเนอร์หลัก (ดันให้กินพื้นที่แนวตั้งที่เหลือ) */}
+      <Container className="py-4" style={{ flex: 1 }}>
+        {/* ส่วนหัว + ปุ่มย้อนกลับ */}
+        <div className="d-flex justify-content-between align-items-center mb-3">
+          <h4 className="fw-bold text-dark" style={{ fontSize: "1.8rem" }}>
+            รายละเอียดประกาศงาน
+          </h4>
+          <Button
+            variant="outline-secondary"
+            onClick={() => window.history.back()} // ⬅️ ย้อนกลับหน้าเดิมของเบราว์เซอร์
+            style={{ fontSize: "0.9rem" }}
+          >
+            <FontAwesomeIcon icon={faArrowLeft} className="me-1" /> กลับ
+          </Button>
+        </div>
+
+        {/* การ์ดแสดงรายละเอียดงาน */}
+        <Card className="shadow-lg border-0 mt-4">
+          <Card.Body className="p-4 p-md-5">
+            <div className="job-detail-content">
+              {/* แถวบน: ชื่อประกาศ + บริษัท + วันที่โพสต์/หมดเขต */}
+              <div className="d-flex justify-content-between align-items-start">
+                <div>
+                  <h3 className="fw-bold" style={{ fontSize: "2rem" }}>
+                    {jobPosting.job_title}
+                  </h3>
+                  <p className="text-dark fs-5 mb-1">
+                    {jobPosting.company_name || "WorkSter"}
+                  </p>
+                </div>
+
+                {/* วันที่โพสต์/สิ้นสุดรับสมัคร */}
+                <div className="text-muted text-end">
+                  <small>ประกาศเมื่อ: {formatDate(jobPosting.posted_at)}</small>
+                  <br />
+                  <small>
+                    หมดเขต:{" "}
+                    {jobPosting.application_deadline
+                      ? formatDate(jobPosting.application_deadline)
+                      : "-"}
+                  </small>
+                </div>
+              </div>
+
+              <hr className="my-4" />
+
+              {/* รายละเอียดงาน (ข้อความยาว) */}
+              {jobPosting.job_description && (
+                <div className="mb-4">
+                  <h5
+                    className="fw-bold text-dark mb-3"
+                    style={{ fontSize: "1.3rem" }}
+                  >
+                    รายละเอียดงาน
+                  </h5>
+                  <p
+                    className="text-secondary"
+                    style={{ whiteSpace: "pre-wrap" }} // ⤴️ คงรูปแบบขึ้นบรรทัดจาก backend
+                  >
+                    {jobPosting.job_description}
+                  </p>
+                </div>
+              )}
+
+              <hr className="my-4" />
+
+              {/* คุณสมบัติผู้สมัคร (แสดงเป็น bullet) */}
+              {qualifications.length > 0 && (
+                <div className="mb-4">
+                  <h5
+                    className="fw-bold text-dark mb-3"
+                    style={{ fontSize: "1.3rem" }}
+                  >
+                    คุณสมบัติผู้สมัคร
+                  </h5>
+                  <ul className="list-unstyled ps-4">
+                    {qualifications.map((q, i) => (
+                      <li key={i} className="text-secondary">
+                        <FontAwesomeIcon
+                          icon={faClipboardList}
+                          className="me-2 text-info"
+                        />
+                        {q}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {qualifications.length > 0 && <hr className="my-4" />}
+
+              {/* สวัสดิการ (แสดงเป็น bullet) */}
+              {benefits.length > 0 && (
+                <div className="mb-4">
+                  <h5
+                    className="fw-bold text-dark mb-3"
+                    style={{ fontSize: "1.3rem" }}
+                  >
+                    สวัสดิการ
+                  </h5>
+                  <ul className="list-unstyled ps-4">
+                    {benefits.map((b, i) => (
+                      <li key={i} className="text-secondary">
+                        <FontAwesomeIcon
+                          icon={faClipboardList}
+                          className="me-2 text-info"
+                        />
+                        {b}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {benefits.length > 0 && <hr className="my-4" />}
+
+              {/* ช่องทางติดต่อ (ถ้ามี) */}
+              {jobPosting.contact_person_name && (
+                <div className="mb-4">
+                  <h5
+                    className="fw-bold text-dark mb-3"
+                    style={{ fontSize: "1.3rem" }}
+                  >
+                    ติดต่อ
+                  </h5>
+                  <ul className="list-unstyled">
+                    <li className="text-secondary">
+                      <strong>ผู้ติดต่อ:</strong>{" "}
+                      {jobPosting.contact_person_name || "-"}
+                    </li>
+                    <li className="text-secondary">
+                      <strong>โทรศัพท์:</strong>{" "}
+                      {jobPosting.contact_phone || "-"}
+                    </li>
+                    <li className="text-secondary">
+                      <strong>อีเมล:</strong> {jobPosting.contact_email || "-"}
+                    </li>
+                  </ul>
+                </div>
+              )}
+              {jobPosting.contact_person_name && <hr className="my-4" />}
+
+              {/* สถานะรับสมัคร + ปุ่มยื่นสมัคร */}
+              <div className="d-flex justify-content-between align-items-center mb-4">
+                {/* Badge แสดงสถานะประกาศ */}
+                <span
+                  className={`badge bg-${isApplicationOpen ? "success" : "secondary"}`}
+                  style={{ fontSize: "1rem", padding: "0.5em 0.8em" }}
+                >
+                  {isApplicationOpen ? "เปิดรับสมัคร" : "ปิดรับสมัคร"}
+                </span>
+
+                {/* ปุ่มไปหน้าฟอร์มยื่นสมัคร (ปิดใช้งานถ้าไม่เปิดรับ) */}
+                <Link to={`/public/job-applications/${jobPosting.job_posting_id}`}>
+                  <Button
+                    variant="primary"
+                    disabled={!isApplicationOpen}
+                    style={{
+                      backgroundColor: isApplicationOpen ? "#007bff" : "#6c757d",
+                      borderColor: isApplicationOpen ? "#007bff" : "#6c757d",
+                      fontWeight: "bold",
+                      // padding/fontSize ถูกคอมเมนต์ไว้ เพื่อไม่ให้ปุ่มใหญ่เกิน
+                      borderRadius: "50px",
+                      transition: "all 0.3s ease",
+                    }}
+                  >
+                    <FontAwesomeIcon icon={faPaperPlane} className="me-2" /> ยื่นสมัครงาน
+                  </Button>
+                </Link>
+              </div>
+            </div>
+          </Card.Body>
+        </Card>
+      </Container>
+
+      {/* Footer (ติดล่างเสมอด้วย flex layout ของ wrapper) */}
+      <footer className="bg-dark text-white text-center py-3">
+        <p className="mb-0">&copy; 2025 WorkSter. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
+
+export default PublicJobPostingDetailPage;

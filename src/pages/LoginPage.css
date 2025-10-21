@@ -1,0 +1,59 @@
+/* frontend/src/pages/LoginPage.css */
+
+/* พื้นหลังหน้า Login แบบเต็มจอ + จัดกึ่งกลางทั้งแนวตั้ง/แนวนอน */
+.login-body {
+    display: flex;                                   /* ใช้ flex ช่วยจัดวาง */
+    justify-content: center;                         /* จัดกึ่งกลางแนวนอน */
+    align-items: center;                             /* จัดกึ่งกลางแนวตั้ง */
+    min-height: 100vh;                               /* สูงเต็มหน้าจอ */
+    background: linear-gradient(to right, #1E56A0, #3E8DCF); /* พื้นหลังไล่สี โทนเดียวกับ hero */
+    font-family: 'Noto Sans Thai', sans-serif;       /* ใช้ฟอนต์ไทยอ่านง่าย */
+}
+
+/* กล่องฟอร์มล็อกอิน */
+.login-container {
+    width: 100%;                                     /* กว้างเต็มที่ภายใน max-width */
+    max-width: 400px;                                /* จำกัดความกว้างไม่ให้กว้างเกิน */
+    text-align: center;                              /* จัดข้อความกึ่งกลาง */
+    background-color: rgba(255, 255, 255, 0.95);     /* กล่องขาวโปร่งนิด ๆ */
+    padding: 2.5rem;                                 /* ระยะห่างด้านใน */
+    border-radius: 1rem;                             /* มุมโค้งมน */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);       /* เงาให้เด่นจากพื้นหลัง */
+}
+
+/* โลโก้ด้านบนฟอร์ม */
+.login-logo {
+    width: 160px;            /* ขนาดโลโก้ */
+    margin-bottom: 1rem;     /* เว้นระยะใต้โลโก้ */
+}
+
+/* อินพุตในฟอร์ม (อีเมล/รหัสผ่าน) */
+.form-control {
+    border-radius: 0.5rem;   /* มุมโค้งนุ่มนวล */
+    margin-bottom: 1rem;     /* ช่องว่างระหว่างช่องกรอก */
+    padding: 0.75rem 1rem;   /* ระยะห่างภายในช่องกรอก */
+    font-size: 1rem;         /* ขนาดตัวอักษรในช่องกรอก */
+}
+
+/* ปุ่ม “เข้าสู่ระบบ” */
+.btn-login {
+    background-color: #007bff;        /* สีน้ำเงินหลัก Bootstrap */
+    color: white;                     /* ตัวอักษรสีขาว */
+    border-radius: 0.5rem;            /* มุมโค้ง */
+    width: 100%;                      /* กว้างเต็มบรรทัด */
+    padding: 0.75rem;                 /* สูง/ระยะห่างภายในปุ่ม */
+    font-weight: bold;                /* ตัวหนาอ่านชัด */
+    border: none;                     /* ไม่ใช้เส้นขอบ */
+    font-size: 1.1rem;                /* ขนาดตัวอักษรปุ่ม */
+    transition: background-color 0.3s ease; /* เอฟเฟกต์เปลี่ยนสีตอนโฮเวอร์ */
+}
+
+/* สีตอนโฮเวอร์ปุ่ม */
+.btn-login:hover {
+    background-color: #0056b3;        /* เข้มขึ้นเมื่อชี้เมาส์ */
+}
+
+/* ข้อความแจ้งเตือน error ให้ตัวอักษรอ่านง่ายขึ้นนิดหน่อย */
+.login-container .alert-danger {
+    font-size: 0.95rem;               /* ปรับขนาดตัวอักษรของ alert */
+}

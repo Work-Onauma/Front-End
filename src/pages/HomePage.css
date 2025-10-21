@@ -1,0 +1,92 @@
+/* สไตล์สำหรับการ์ดสรุปผล (Summary Cards) */
+.dashboard-summary .card {
+  color: #333;                     /* สีตัวอักษรพื้นฐาน (จะถูกการ์ดสีทับ) */
+  border-radius: 0.75rem;          /* มุมโค้งมน */
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08); /* เงานุ่มๆ */
+  transition: transform .2s, box-shadow .2s; /* ลื่นตอนโฮเวอร์ */
+}
+
+.dashboard-summary .card:hover {
+  transform: translateY(-5px);     /* ลอยขึ้นเล็กน้อยเมื่อโฮเวอร์ */
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15); /* เงาเข้มขึ้น */
+}
+
+/* การ์ดแบบไล่สี (สถานะต่างๆ) */
+.dashboard-summary .bg-ontime {
+  background: linear-gradient(135deg, #28a745, #218838); /* เขียว = ตรงเวลา */
+  border: none;
+}
+.dashboard-summary .bg-late {
+  background: linear-gradient(135deg, #ffc107, #e0a800); /* เหลือง = มาสาย */
+  border: none;
+}
+.dashboard-summary .bg-absent {
+  background: linear-gradient(135deg, #dc3545, #c82333); /* แดง = ขาด */
+  border: none;
+}
+
+/* ปรับขนาดข้อความให้สม่ำเสมอระหว่างบทบาท (Super Admin / HR) */
+.dashboard-summary .card-title {
+  font-weight: 500;   /* หนาขึ้นเล็กน้อย */
+  font-size: 0.9rem;  /* ขนาดหัวเรื่อง */
+}
+.dashboard-summary .card-value {
+  font-size: 1.5rem;  /* ตัวเลขหลัก */
+  font-weight: 700;   /* หนา */
+}
+.dashboard-summary .card-text {
+  font-size: 0.85rem; /* คำอธิบายย่อย */
+}
+
+/* บังคับสีตัวอักษรเป็นขาวเมื่อการ์ดมีพื้นหลังเข้ม (เช่น .text-white ครอบ) */
+.dashboard-summary .text-white .card-title,
+.dashboard-summary .text-white .card-value,
+.dashboard-summary .text-white .card-text {
+  color: #fff !important;
+}
+
+/* ================== ส่วนลงเวลา (Clock In/Out) ================== */
+.clock-in-out-section .card {
+  border-radius: 0.75rem;                         /* มุมโค้ง */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);        /* เงาบางๆ */
+}
+.clock-in-out-section .card-header {
+  background-color: #f0f2f5;  /* เฮดเดอร์สีอ่อน */
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+/* ปุ่มบันทึกเวลา */
+.clock-in-out-section .btn-time-action {
+  background-color: #1E56A0; /* น้ำเงินแบรนด์ */
+  color: #fff;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  transition: background-color .3s ease;
+  font-size: 1.1rem;         /* ขนาดตัวอักษรปุ่ม */
+}
+.clock-in-out-section .btn-time-action:hover {
+  background-color: #3E8DCF; /* โฮเวอร์สว่างขึ้น */
+}
+
+/* นาฬิกาแสดงเวลาใหญ่ชัด */
+.clock-in-out-section .time-display {
+  font-size: 2.5rem;  /* ใหญ่ชัด */
+  font-weight: 700;
+  color: #1E56A0;     /* น้ำเงินเข้ม */
+  margin-bottom: 0.5rem;
+}
+
+/* ข้อความสถานะใต้เวลา */
+.clock-in-out-section .status-text {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #555;
+}
+
+/* แถบเตือนแบบกำหนดเอง (พื้นหลังเหลือง) */
+.my-custom-warning {
+  background-color: #ffac07; /* สีเตือน */
+}

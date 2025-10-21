@@ -1,0 +1,77 @@
+/* frontend/src/pages/EmployeeListPage.css */
+
+/* 🔎 กล่องค้นหาแบบกำหนดเอง (ลุคเข้ากับธีม WorkSter) */
+.search-form-custom {
+    display: flex;                         /* วาง input + ปุ่ม เป็นแถวเดียวกัน */
+    align-items: center;                   /* จัดแนวให้อยู่กึ่งกลางแนวตั้ง */
+    border: 1px solid #dee2e6;            /* เส้นขอบบาง ๆ โทน Bootstrap */
+    border-radius: 0.5rem;                 /* ขอบโค้งมน */
+    overflow: hidden;                      /* ซ่อนมุมองค์ประกอบภายในให้โค้งตาม */
+    max-width: 450px;                      /* จำกัดความกว้างสูงสุด */
+    margin-bottom: 1.5rem;                 /* เว้นระยะด้านล่าง */
+    font-family: "Noto Sans Thai", sans-serif; /* ใช้ฟอนต์ไทย */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05); /* เงาอ่อน ๆ ให้ดูยกขึ้นนิด */
+}
+
+/* 🧠 ช่องกรอกคำค้น */
+.search-input {
+    border: none;                  /* เอาเส้นขอบเริ่มต้นออก (ใช้ของกล่องแม่แทน) */
+    flex-grow: 1;                  /* ขยายเต็มพื้นที่ที่เหลือ */
+    padding: 0.5rem 1rem;          /* ระยะห่างในช่อง */
+    font-size: 1rem;               /* ขนาดตัวอักษรอ่านสบาย */
+    color: #333;                   /* สีตัวอักษรเข้ม อ่านชัด */
+}
+.search-input:focus {
+    outline: none;                 /* ไม่ให้มีเส้นขอบน้ำเงินตอนโฟกัส */
+    box-shadow: none;              /* ไม่ใช้เงาโฟกัสของเบราเซอร์ */
+    /* ถ้าอยากมี feedback ตอนโฟกัส สามารถเปิด 2 บรรทัดด้านล่างนี้ได้ */
+    /* border-color: #80bdff; */
+    /* box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25); */
+}
+
+/* 🔘 ปุ่มค้นหา (ด้านขวา) */
+.search-button {
+    border: none;                         /* ไม่ใช้เส้นขอบ */
+    background-color: #f0f2f5;            /* พื้นหลังอ่อน คล้าย card header */
+    padding: 0.5rem 1rem;                 /* ระยะห่างในปุ่ม */
+    border-left: 1px solid #dee2e6;       /* เส้นคั่นระหว่าง input กับปุ่ม */
+    color: #6c757d;                       /* สีตัวอักษร/ไอคอนเทา */
+    font-size: 1rem;                      /* ขนาดตัวอักษร */
+    transition: background-color .2s, color .2s; /* ลื่นไหลตอน hover */
+}
+.search-button:hover {
+    background-color: #e9ecef; /* โทนสว่างขึ้นเมื่อ hover */
+    color: #333;               /* ตัวอักษรเข้มขึ้น */
+}
+
+/* 🧰 Fix เสริม: หากใช้ .search-form + .input-group ของ Bootstrap ให้จัดแนวสวยขึ้น */
+.search-form .input-group {
+    align-items: stretch; /* ให้ input + ปุ่ม สูงเท่ากันและเต็มแถว */
+}
+
+/* ⚖️ บังคับความสูงให้ input และปุ่มเท่ากัน (กรณีใช้ของ Bootstrap ปนกับ custom) */
+.search-form .form-control,
+.search-form .btn {
+    height: 38px;                  /* ความสูงมาตรฐานของ form-control Bootstrap */
+    display: inline-flex;          /* ใช้ flex เพื่อจัดกลางข้อความ/ไอคอนในแนวตั้ง */
+    align-items: center;
+    justify-content: center;
+    font-family: "Noto Sans Thai", sans-serif; /* ฟอนต์ไทย */
+    font-size: 1rem;               /* ขนาดฟอนต์คงที่ */
+}
+
+/* 📱 ปรับบนมือถือ */
+@media (max-width: 768px) {
+    .search-form-custom {
+        max-width: 100%; /* ให้เต็มความกว้างหน้าจอ */
+    }
+    /* ลดขนาดฟอนต์/ระยะห่าง/ความสูง ให้กระทัดรัดบนจอเล็ก */
+    .search-input,
+    .search-button,
+    .search-form .form-control,
+    .search-form .btn {
+        font-size: 0.95rem;
+        padding: 0.4rem 0.8rem;
+        height: 36px;
+    }
+}

@@ -1,0 +1,88 @@
+/* โหลดฟอนต์หลัก (รองรับภาษาไทยดีมาก) */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@100..900&display=swap');
+
+/* ✅ ทำให้หน้าเต็มสูงหน้าจอ และวาง layout แบบคอลัมน์
+   - มีผลกับ body, html, root ของ React และคลาส .full-screen-bg  */
+body, html, #root, .full-screen-bg {
+  min-height: 100vh;       /* สูงอย่างน้อยเท่าหน้าจอ */
+  display: flex;           /* ใช้ flex layout */
+  flex-direction: column;  /* วางลูกในแนวตั้ง (บน→ล่าง) */
+}
+
+/* ✅ ตั้งค่าพื้นฐานของทั้งเว็บ */
+body {
+  font-family: "Noto Sans Thai", sans-serif; /* ฟอนต์หลักของเว็บ */
+  background-color: #f8f9fa;                 /* สีพื้นหลังอ่อน สบายตา */
+}
+
+/* ✅ พื้นหลังฉากเต็มหน้าจอ (กรณีส่วนบางจุดต้องครอบเต็มเอง) */
+.full-screen-bg {
+  background: #f8f9fa; /* ให้สีพื้นหลังตรงกับ body */
+  min-height: 100vh;   /* สูงเต็มหน้าจอ */
+}
+
+/* ✅ การ์ดฟอร์มสมัคร/ลงทะเบียน
+   - กว้างเต็มคอลัมน์ แต่มี max-width คุมโดย container ภายนอก
+   - มีเงาและโค้งมนดูสะอาด */
+.registration-card {
+  max-width: 100%;
+  width: 100%;
+  margin: 50px 0;                         /* เว้นระยะบน/ล่าง */
+  padding: 30px;                           /* ระยะห่างภายใน */
+  border-radius: 8px;                      /* มุมโค้งมน */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);/* เงานุ่ม ๆ */
+}
+
+/* 🧹 ที่ว่างสำหรับ style เดิม—ถ้ายังไม่ใช้งาน ให้ลบทิ้งหรือเติมใหม่ภายหลัง */
+.sidebar, .form-label-custom, .form-control-custom, .row-custom {
+  /* ลบหรือแก้ไขตามที่จำเป็น */
+}
+
+/* ✅ ยก Stepper ลอยขึ้นเล็กน้อย และเว้นระยะล่าง
+   - ใช้ !important เพื่อชนะสไตล์อื่น ๆ */
+.ws-stepper {
+  margin-top: -3rem !important;  /* ขยับขึ้น */
+  margin-bottom: 2rem !important;/* เว้นระยะด้านล่าง */
+}
+
+/* ✅ พื้นที่เนื้อหาหลัก
+   - ดัน Footer ลงล่างเมื่อเนื้อหาน้อย (กับ flex container ด้านบน) */
+.ws-section {
+  flex-grow: 1;            /* ขยายเต็มที่ในแกนหลัก เพื่อดัน footer ลง */
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
+
+/* ✅ ปรับหน้าตาการ์ดให้ดู modern */
+.card {
+  box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15) !important; /* เงาชัดขึ้น */
+  border: none !important;                               /* ตัดเส้นขอบ */
+}
+
+/* ✅ ยูทิลิตี้สำหรับทำ grid แบบง่าย ๆ พร้อมช่องว่าง */
+.d-grid {
+  display: grid;
+  gap: 1rem;  /* ช่องว่างระหว่างไอเท็ม */
+}
+
+/* ✅ กลุ่มปุ่ม 3 ปุ่มให้กว้างเท่ากัน เรียงแนวนอน กลางหน้าจอ */
+.button-group-full-width {
+  display: flex;
+  gap: 1rem;                /* ระยะห่างระหว่างปุ่ม */
+  justify-content: center;  /* จัดให้อยู่กลาง */
+  margin-top: 1.5rem;
+}
+.button-group-full-width .btn {
+  flex: 1;  /* ปุ่มแต่ละอันกว้างเท่ากัน */
+}
+
+/* ✅ ปุ่มสไตล์เส้นขอบ (outline) สำหรับ "ย้อนกลับ" หรือปุ่มรอง */
+.ws-btn-outline {
+  border: 1px solid var(--ws-muted); /* ใช้สีตัวแปร (กำหนดไว้ที่อื่น) */
+  color: var(--ws-muted);
+  background: transparent;           /* โปร่ง */
+}
+.ws-btn-outline:hover {
+  background: var(--ws-muted); /* โฮเวอร์: เติมพื้นหลัง */
+  color: #fff;                 /* ตัวอักษรขาว */
+}
